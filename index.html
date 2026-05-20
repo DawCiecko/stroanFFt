@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio DSP & FFT Simulator</title>
+    <meta name="description" content="Symulator konwersji ADC/DAC i analizy FFT">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Audio DSP Simulator</h1>
+            <p>Kwantyzacja (ADC) & Decymacja (DAC) z Analizą FFT</p>
+        </header>
+
+        <main>
+            <div class="controls-panel glass-panel">
+                <div class="file-upload">
+                    <label for="audio-upload" class="upload-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Wczytaj plik audio (WAV/MP3)
+                    </label>
+                    <input type="file" id="audio-upload" accept="audio/*">
+                    <span id="file-name">Brak pliku</span>
+                </div>
+
+                <div class="playback-controls">
+                    <button id="play-btn" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Odtwarzaj
+                    </button>
+                    <button id="stop-btn" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                        Zatrzymaj
+                    </button>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label for="bit-depth">Rozdzielczość bitowa (ADC)</label>
+                        <span id="bit-depth-val" class="value-display">16 bit</span>
+                    </div>
+                    <input type="range" id="bit-depth" min="1" max="16" value="16" step="1">
+                    <div class="slider-desc">Niższa wartość = szum kwantyzacji</div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label for="decimation">Redukcja próbek (DAC decymacja)</label>
+                        <span id="decimation-val" class="value-display">1x</span>
+                    </div>
+                    <input type="range" id="decimation" min="1" max="50" value="1" step="1">
+                    <div class="slider-desc">Wyższa wartość = aliasing (obcięcie pasma)</div>
+                </div>
+            </div>
+
+            <div class="visualizer-panel glass-panel">
+                <h2>Analiza Widmowa na żywo (FFT)</h2>
+                <div class="canvas-wrapper">
+                    <div class="y-axis">
+                        <span style="top: 0%">-10dB</span>
+                        <span style="top: 22.2%">-30dB</span>
+                        <span style="top: 44.4%">-50dB</span>
+                        <span style="top: 66.6%">-70dB</span>
+                        <span style="top: 100%">-100dB</span>
+                    </div>
+                    <div class="x-axis">
+                        <span style="left: 0%">20Hz</span>
+                        <span style="left: 23%">100Hz</span>
+                        <span style="left: 55.8%">1kHz</span>
+                        <span style="left: 88.7%">10kHz</span>
+                        <span style="left: 98.6%">20kHz</span>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="fft-canvas"></canvas>
+                    </div>
+                </div>
+
+                <h2>Analiza Całego Nagrania (Peak Hold)</h2>
+                <p class="chart-desc">Ukazuje maksymalną amplitudę dla każdej częstotliwości w trakcie całego utworu.</p>
+                <div class="canvas-wrapper">
+                    <div class="y-axis">
+                        <span style="top: 0%">-10dB</span>
+                        <span style="top: 22.2%">-30dB</span>
+                        <span style="top: 44.4%">-50dB</span>
+                        <span style="top: 66.6%">-70dB</span>
+                        <span style="top: 100%">-100dB</span>
+                    </div>
+                    <div class="x-axis">
+                        <span style="left: 0%">20Hz</span>
+                        <span style="left: 23%">100Hz</span>
+                        <span style="left: 55.8%">1kHz</span>
+                        <span style="left: 88.7%">10kHz</span>
+                        <span style="left: 98.6%">20kHz</span>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="spectrogram-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
